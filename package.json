@@ -1,0 +1,21 @@
+{
+  "name": "typescript_katago",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript project to run KataGo using Node's child_process spawn",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "ts-node src/index.ts",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.8.6",
+    "@types/sabaki__sgf": "^3.4.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@sabaki/sgf": "^3.4.7"
+  }
+}
