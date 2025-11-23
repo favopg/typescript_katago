@@ -2,6 +2,22 @@ import { spawn } from "child_process";
 import fs from "fs";
 import path from "path";
 import readline from "readline";
+import dotenv from "dotenv";
+
+// 環境設定
+dotenv.config();
+const sgfPathFromEnv = requireEnv("KATAGO_SGF_PATH");
+const kataExePath    = requireEnv("KATAGO_EXE");
+const kataModelPath  = requireEnv("KATAGO_MODEL_PATH");
+const kataConfigPath = requireEnv("KATAGO_CONFIG_PATH");
+
+function requireEnv(name: string): string {
+    const value = process.env[name];
+    if (!value) {
+        throw new Error(`環境変数 ${name} が設定されていません (.env を確認してください)`);
+    }
+    return value;
+}
 
 // =============== 概要 ===============
 // sgf/test.sgf を読み込み、ユーザーが指定した手数の局面を
@@ -10,7 +26,8 @@ import readline from "readline";
 // ====================================
 
 // SGF の読み込みと簡易検証
-const sgfPath = path.resolve(__dirname, "..", "sgf", "test.sgf");
+const sgfPath = sgfPathFromEnv;
+
 if (!fs.existsSync(sgfPath)) {
   console.error(`[ERROR] SGF ファイルが見つかりません: ${sgfPath}`);
   process.exit(1);
@@ -97,12 +114,12 @@ function sgfToGtpCoord(sgfPoint: string, size: number): string {
 }
 
 // KataGo 起動（GTP）
-const kata = spawn("C:\\Users\\favor\\katago\\katago.exe", [
+const kata = spawn(kataExePath, [
   "gtp",
   "-model",
-  "C:\\Users\\favor\\katago\\kata1-b28c512nbt-adam-s11165M-d5387M.bin.gz",
+  kataModelPath,
   "-config",
-  "C:\\Users\\favor\\katago\\default_gtp.cfg",
+  kataConfigPath,
 ]);
 
 // 状態
